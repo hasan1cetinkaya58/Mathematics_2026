@@ -1,84 +1,110 @@
-# Exercise 14. Contrast: Intersection and Parallelism
+# Exercise 15. Complete Classification of a Line Relative to a Plane
 
 ## Question
 
 **Given:**
 
-A starting point $P = (0, 0, 1)$, two direction vectors:
+A line $L$ and a plane $\Pi$ in $\mathbb{R}^3$ defined in vector form:
 
-$$v_1 = (2, 1, -1), \qquad v_2 = (2, 1, 0)$$
-
-and the plane $\Pi: z = 0$ in $\mathbb{R}^3$.
+$$L: x(t) = p + tv \quad (t \in \mathbb{R}, \ v \neq 0), \qquad \Pi: n \cdot x = d \quad (n \neq 0)$$
 
 **Required:**
 
-1. Write the parametric equations of the two lines $L_1$ and $L_2$ passing through $P$ with direction vectors $v_1$ and $v_2$, respectively.
-2. Analyze the position of each line relative to the plane $z = 0$.
-3. For the line that intersects the plane, find the intersection point.
-4. For the other line, explain how to recognize parallelism without solving an equation.
+1. State the exact algebraic and geometric conditions distinguishing the three possible relative positions:
+   - **Case 1:** One unique intersection point.
+   - **Case 2:** Strictly parallel (no common points).
+   - **Case 3:** The line is contained entirely in the plane.
+2. Illustrate each case with a simple numerical example.
 
-> **Why this exercise:** Compares two very similar data sets that lead to different outcomes and forces recognition of the geometric condition before calculation.
+> **Why this exercise:** Requires formulating a general mathematical criterion instead of carrying out one isolated calculation.
 
 ---
 
 ## Solution
 
-### Step 1. Write the Parametric Equations and Normal Vector
+### Step 1. Derive the Governing Linear Equation
 
-From the base point $P = (0, 0, 1)$ and the direction vectors $v_1 = (2, 1, -1)$ and $v_2 = (2, 1, 0)$:
+A point $x(t) = p + tv$ on the line $L$ lies in the plane $\Pi$ if and only if it satisfies $n \cdot x(t) = d$:
 
-$$L_1: (x, y, z) = (0, 0, 1) + t(2, 1, -1) = (2t,\ t,\ 1 - t), \qquad t \in \mathbb{R}$$
+$$n \cdot (p + tv) = d$$
 
-$$L_2: (x, y, z) = (0, 0, 1) + s(2, 1, 0) = (2s,\ s,\ 1), \qquad s \in \mathbb{R}$$
+Using the linearity of the dot product:
 
-The plane $\Pi: z = 0$ (the $xy$-plane) can be written as $0x + 0y + 1z = 0$, so its unit normal vector is:
+$$n \cdot p + t(n \cdot v) = d \implies (n \cdot v)t = d - n \cdot p$$
 
-$$n = (0, 0, 1)$$
-
----
-
-### Step 2. Analyze Line $L_1$ and Find Its Intersection Point
-
-Compute the dot product of the direction vector $v_1$ with the plane's normal vector $n$:
-
-$$v_1 \cdot n = (2, 1, -1) \cdot (0, 0, 1) = 2(0) + 1(0) + (-1)(1) = -1 \neq 0$$
-
-Since $v_1 \cdot n \neq 0$, $L_1$ is not parallel to $\Pi$ and therefore **intersects $\Pi$ at a unique point**.
-
-Substitute the $z$-coordinate of $L_1$ ($z = 1 - t$) into the plane equation $z = 0$:
-
-$$1 - t = 0 \implies t = 1$$
-
-Substitute $t = 1$ back into the parametric equation of $L_1$:
-
-$$(x, y, z) = (2(1),\ 1,\ 1 - 1) = (2, 1, 0)$$
-
-*(Check: The point $(2, 1, 0)$ has $z = 0$, so it lies on $\Pi$.)*
+This is a single linear equation of the form $At = B$ in one scalar unknown $t \in \mathbb{R}$, where $A = n \cdot v$ and $B = d - n \cdot p$. The number of solutions for $t$ completely classifies the intersection $L \cap \Pi$.
 
 ---
 
-### Step 3. Analyze Line $L_2$ and Recognize Parallelism Without Solving an Equation
+### Step 2. General Classification Criteria
 
-For line $L_2$, we can recognize immediately—without setting up or solving any parameter equation—that $L_2$ is **strictly parallel** to the plane $z = 0$ by inspecting the geometry directly:
+| Case | Relative Position | Condition on Direction ($n \cdot v$) | Condition on Base Point ($n \cdot p$) | Solution for $t$ |
+|---|---|---|---|---|
+| **1** | **One intersection point** | $n \cdot v \neq 0$ | Any ($n \cdot p \in \mathbb{R}$) | Unique: $t = \dfrac{d - n \cdot p}{n \cdot v}$ |
+| **2** | **Strictly parallel** ($L \cap \Pi = \emptyset$) | $n \cdot v = 0$ | $n \cdot p \neq d$ ($p \notin \Pi$) | No solution ($0 \cdot t = \text{nonzero}$) |
+| **3** | **Line contained in plane** ($L \subset \Pi$) | $n \cdot v = 0$ | $n \cdot p = d$ ($p \in \Pi$) | Infinitely many ($0 \cdot t = 0$, all $t \in \mathbb{R}$) |
 
-1. **Zero $z$-component in the direction vector (orthogonality to the normal):** The third component of $v_2 = (2, 1, 0)$ is $0$, so $v_2 \cdot n = (2, 1, 0) \cdot (0, 0, 1) = 0$. Moving along $v_2$ never changes the height $z$ above the $xy$-plane.
-2. **Base point lies outside the plane:** The starting point $P = (0, 0, 1)$ is at constant height $z = 1 \neq 0$.
+#### Geometric Interpretation of Each Case
 
-Because every point on $L_2$ starts at height $z = 1$ and moves purely horizontally ($\Delta z = 0$), $L_2$ remains at constant height $z = 1$ forever and can never meet the plane $z = 0$.
+1. **Case 1 — Unique Intersection ($n \cdot v \neq 0$):**
+   The direction vector $v$ is not orthogonal to the normal vector $n$, meaning $L$ approaches $\Pi$ at a nonzero angle and pierces the plane at a single point:
+
+   $$x^* = p + \left(\frac{d - n \cdot p}{n \cdot v}\right)v$$
+
+2. **Case 2 — Strictly Parallel ($n \cdot v = 0$ and $n \cdot p \neq d$):**
+   Since $n \cdot v = 0$, the direction $v$ is orthogonal to $n$ (parallel to $\Pi$), so moving along $L$ never changes the signed distance to $\Pi$. Because the base point $p$ does not satisfy $n \cdot p = d$, the entire line remains at a constant nonzero distance $\dfrac{|d - n \cdot p|}{\|n\|} > 0$ from $\Pi$.
+
+3. **Case 3 — Contained in the Plane ($n \cdot v = 0$ and $n \cdot p = d$):**
+   The direction $v$ is parallel to $\Pi$ ($n \cdot v = 0$) and the starting point $p$ already lies in $\Pi$ ($n \cdot p = d$). Hence every point $p + tv$ remains inside $\Pi$ for all $t \in \mathbb{R}$.
 
 ---
 
-### Step 4. Side-by-Side Comparison
+### Step 3. Numerical Examples for Each Case
 
-| Line | Direction Vector $v$ | $v \cdot n$ | Base Point $P$ | Relative Position to $z = 0$ | Intersection Point |
-|---|---|---|---|---|---|
-| $L_1$ | $v_1 = (2, 1, -1)$ | $-1 \neq 0$ | $(0, 0, 1)$ | Intersects plane transversally | $(2, 1, 0)$ |
-| $L_2$ | $v_2 = (2, 1, 0)$ | $0$ | $(0, 0, 1) \notin \Pi$ | Strictly parallel to plane | None |
+Use the fixed plane $\Pi: x + y + z = 3$, where $n = (1, 1, 1)$ and $d = 3$.
+
+#### Example for Case 1 (One Intersection Point)
+
+Let $L_1: x(t) = (0, 0, 0) + t(1, 1, 1)$, so $p = (0, 0, 0)$ and $v = (1, 1, 1)$.
+
+- **Check conditions:**
+
+  $$n \cdot v = (1, 1, 1) \cdot (1, 1, 1) = 3 \neq 0$$
+
+- **Intersection point:**
+
+  $$t = \frac{3 - (1, 1, 1) \cdot (0, 0, 0)}{3} = \frac{3 - 0}{3} = 1 \implies x^* = (0, 0, 0) + 1(1, 1, 1) = (1, 1, 1)$$
+
+  The line $L_1$ intersects $\Pi$ at the single point $(1, 1, 1)$.
+
+#### Example for Case 2 (Strictly Parallel, No Common Points)
+
+Let $L_2: x(t) = (0, 0, 0) + t(1, -1, 0)$, so $p = (0, 0, 0)$ and $v = (1, -1, 0)$.
+
+- **Check conditions:**
+
+  $$n \cdot v = (1, 1, 1) \cdot (1, -1, 0) = 1 - 1 + 0 = 0$$
+
+  $$n \cdot p = (1, 1, 1) \cdot (0, 0, 0) = 0 \neq 3$$
+
+- **Result:** Substituting into $\Pi$ gives $(t) + (-t) + 0 = 3 \implies 0 = 3$ (contradiction). Thus $L_2$ is strictly parallel to $\Pi$ with $L_2 \cap \Pi = \emptyset$.
+
+#### Example for Case 3 (Line Contained in the Plane)
+
+Let $L_3: x(t) = (1, 1, 1) + t(1, -1, 0)$, so $p = (1, 1, 1)$ and $v = (1, -1, 0)$.
+
+- **Check conditions:**
+
+  $$n \cdot v = (1, 1, 1) \cdot (1, -1, 0) = 1 - 1 + 0 = 0$$
+
+  $$n \cdot p = (1, 1, 1) \cdot (1, 1, 1) = 3 = d$$
+
+- **Result:** Substituting into $\Pi$ gives $(1 + t) + (1 - t) + 1 = 3 \implies 3 = 3$ for every $t \in \mathbb{R}$. Thus $L_3 \subset \Pi$.
 
 ---
 
 ### Final Answer
 
-- **Line $L_1$:** Intersects the plane $z = 0$ at the single point $(2, 1, 0)$ (for $t = 1$).
-- **Line $L_2$:** Strictly parallel to the plane $z = 0$ (no intersection).
-- **Direct geometric recognition:** Because $v_2 = (2, 1, 0)$ has zero $z$-component ($v_2 \cdot n = 0$), the line moves strictly parallel to the plane $z = 0$, and since its base point $P = (0, 0, 1)$ has $z = 1 \neq 0$, it never intersects the plane.
+- **Unique intersection:** $n \cdot v \neq 0$, yielding the single intersection point $x^* = p + \dfrac{d - n \cdot p}{n \cdot v} v$.
+- **Strictly parallel (disjoint):** $n \cdot v = 0$ and $n \cdot p \neq d$.
+- **Contained in the plane:** $n \cdot v = 0$ and $n \cdot p = d$.
